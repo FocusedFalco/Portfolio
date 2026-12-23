@@ -11,7 +11,6 @@ interface VibecodedProject {
   description: string;
   url: string;
   domainLabel: string;
-  tags: string[];
   preview: React.ReactNode;
 }
 
@@ -24,7 +23,6 @@ const vibecodedProjects: VibecodedProject[] = [
       "A crowd-forecasting web app that lets travelers check today's peak crowd score and the next 7 days across India. When a destination hits 75 or above, Echo flags the spike so you can pick a quieter match.",
     url: "https://echo-nu-rouge-41.vercel.app/",
     domainLabel: "echo-nu-rouge-41.vercel.app",
-    tags: ["7-Day Forecast", "Crowd Scoring", "Travel Planning"],
     preview: (
       <div className="rounded-xl bg-[#0e0e0e] border border-white/10 p-5 space-y-4 overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -67,12 +65,11 @@ const vibecodedProjects: VibecodedProject[] = [
   {
     id: "contentpulse",
     title: "ContentPulse",
-    subtitle: "Editorial Intelligence & Performance Analytics",
+    subtitle: "Content Trend & Directive Tool",
     description:
-      "Unifies Web (GA4), YouTube, Substack, and Search Console into one reasoning engine. Uses Gemini 1.5 Flash for zero-manual taxonomy tagging and SQL percentile scoring to output CONTINUE, STOP, and CREATE directives.",
+      "Checks content trends and performance across your channels, then gives clear directives on whether you should continue, stop, or create more videos on a topic.",
     url: "https://contentpulse-rho.vercel.app/",
     domainLabel: "contentpulse-rho.vercel.app",
-    tags: ["Gemini 1.5 Flash", "Omnichannel Analytics", "PERCENT_RANK Scoring"],
     preview: (
       <div className="rounded-xl bg-[#050505] border border-white/10 p-5 space-y-4 overflow-hidden">
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
@@ -168,17 +165,6 @@ export default function VibecodedProjectsSection() {
               className="bg-[#101010] rounded-2xl md:rounded-[1.8rem] p-6 sm:p-8 border border-white/5 hover:border-primary/40 flex flex-col justify-between gap-6 transition-all duration-300 group shadow-xl hover:-translate-y-1"
             >
               <div className="space-y-6">
-                {/* Top Label + Live Badge */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-primary uppercase tracking-widest font-medium">
-                    00{idx + 1} {"// LIVE BUILD"}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 font-medium">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                    Live on Vercel
-                  </span>
-                </div>
-
                 {/* App Visual Preview */}
                 {project.preview}
 
@@ -195,18 +181,6 @@ export default function VibecodedProjectsSection() {
                   <p className="text-sm text-gray-400 font-light leading-relaxed">
                     {project.description}
                   </p>
-                </div>
-
-                {/* Feature Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] text-gray-300 bg-black/50 border border-white/10 px-3 py-1 rounded-full font-light"
-                    >
-                      {tag}
-                    </span>
-                  ))}
                 </div>
               </div>
 
