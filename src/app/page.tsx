@@ -5,6 +5,7 @@ import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import FeaturesSection from "@/components/FeaturesSection";
 import ProjectsSection, { ProjectData } from "@/components/ProjectsSection";
+import VibecodedProjectsSection from "@/components/VibecodedProjectsSection";
 import ResumeSection from "@/components/ResumeSection";
 import ContactSection from "@/components/ContactSection";
 import ProjectModal from "@/components/ProjectModal";
@@ -18,6 +19,7 @@ export default function Home() {
       <AboutSection />
       <FeaturesSection />
       <ProjectsSection onSelectProject={(p) => setSelectedProject(p)} />
+      <VibecodedProjectsSection />
       <ResumeSection />
       <ContactSection />
 
